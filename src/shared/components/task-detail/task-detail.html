@@ -1,0 +1,55 @@
+<dialog #detailsDialog (click)="close()" class="task-modal">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    @if (taskService.selectedTask(); as task) {
+      <header>
+        <div class="meta">
+          <span class="badge">{{ task.status }}</span>
+          <span class="priority" [class]="task.priority">{{ task.priority | titlecase }}</span>
+        </div>
+        <button class="close-btn" (click)="close()">×</button>
+      </header>
+
+      <div class="modal-body">
+        @if (!isEditing) {
+          <h1>{{ task.title }}</h1>
+          
+          <div class="info-row">
+            <label>Utworzono</label>
+            <span>{{ task.createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+          </div>
+
+          <div class="description-section">
+            <label>Opis</label>
+            <p>{{ task.description || 'Brak opisu...' }}</p>
+          </div>
+        } @else {
+          <div class="edit-form">
+            <div class="field-group">
+              <label>Tytuł zadania</label>
+              <input [(ngModel)]="task.title" class="edit-input" placeholder="Wpisz tytuł...">
+            </div>
+
+            <div class="field-group">
+              <label>Opis</label>
+              <textarea [(ngModel)]="task.description" rows="6" class="edit-textarea" placeholder="Dodaj szczegóły..."></textarea>
+            </div>
+          </div>
+        }
+      </div>
+
+      <footer class="footer-actions">
+        @if (!isEditing) {
+          <div class="left-actions">
+            <button class="btn-edit" (click)="isEditing = true">Edytuj treść</button>
+          </div>
+          <button class="btn-delete" (click)="taskService.deleteTask(task.id); close()">Usuń zadanie</button>
+        } @else {
+          <div class="edit-actions">
+            <button class="btn-save" (click)="saveChanges(task)">Zapisz zmiany</button>
+            <button class="btn-cancel" (click)="isEditing = false">Anuluj</button>
+          </div>
+        }
+      </footer>
+    }
+  </div>
+</dialog>

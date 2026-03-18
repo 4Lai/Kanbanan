@@ -1,0 +1,28 @@
+<div class="main-container">
+  <header class="asana-header">
+    <h1>Moje zadania</h1>
+    <button routerLink="/add" class="asana-add-btn">+ Dodaj zadanie</button>
+  </header>
+
+  <div class="asana-list-container">
+    <div class="list-header">
+      <div class="col-title">Nazwa zadania</div>
+      <div class="col-status">Status</div>
+      <div class="col-priority">Priorytet</div>
+      <div class="col-date">Data</div>
+      <div class="col-actions"></div>
+    </div>
+
+    <div class="list-body">
+      @for (item of taskService.tasks(); track item.id) {
+        <app-task-card [task]="item" (onDelete)="handleDelete($event)"> </app-task-card>
+      } @empty {
+        <div class="empty-state">
+          Brak zadań. Kliknij przycisk powyżej, aby dodać pierwsze zadanie.
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<app-task-detail></app-task-detail>

@@ -1,0 +1,69 @@
+<div class="form-container">
+  <header class="form-header">
+    <a routerLink="/" class="back-link">← Powrót do listy</a>
+    <h2>Dodaj nowe zadanie</h2>
+  </header>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="asana-form">
+    <div class="field-group">
+      <label for="title">Nazwa zadania</label>
+      <input
+        id="title"
+        formControlName="title"
+        placeholder="Np. Przygotować raport..."
+        [class.error]="taskForm.get('title')?.invalid && taskForm.get('title')?.touched"
+      />
+
+      @if (taskForm.get('title')?.invalid && taskForm.get('title')?.touched) {
+        <small class="error-msg">
+          @if (taskForm.get('title')?.errors?.['required']) {
+            Tytuł jest wymagany.
+          } @else if (taskForm.get('title')?.errors?.['minlength']) {
+            Tytuł musi mieć minimum 3 znaki.
+          }
+        </small>
+      }
+    </div>
+
+    <div class="field-group">
+      <label for="description">Opis</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="4"
+        placeholder="Dodaj więcej szczegółów..."
+      ></textarea>
+
+      @if (taskForm.get('description')?.invalid && taskForm.get('description')?.touched) {
+        <small class="error-msg">Opis jest wymagany.</small>
+      }
+    </div>
+
+    <div class="row">
+      <div class="field-group">
+        <label for="priority">Priorytet</label>
+        <select id="priority" formControlName="priority">
+          <option value="low">Niski</option>
+          <option value="medium">Średni</option>
+          <option value="high">Wysoki</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status">
+          <option value="todo">Do zrobienia</option>
+          <option value="inprogress">W trakcie</option>
+          <option value="done">Zrobione</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" routerLink="/" class="btn-secondary">Anuluj</button>
+      <button type="submit" [disabled]="taskForm.invalid" class="btn-primary">
+        Utwórz zadanie
+      </button>
+    </div>
+  </form>
+</div>

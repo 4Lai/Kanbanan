@@ -1,0 +1,22 @@
+<div class="card" [class]="task.priority" (click)="taskService.selectTask(task)">
+  <div class="col-title">
+    <span class="status-dot"></span>
+    <h3>{{ task.title }}</h3>
+  </div>
+
+  <div class="col-status">
+    <span class="badge">{{ task.status }}</span>
+  </div>
+
+  <div class="col-priority">
+    <span class="priority-text">{{ task.priority | titlecase }}</span>
+  </div>
+
+  <div class="col-date">
+    {{ task.createdAt | date: 'dd.MM.yyyy' }}
+  </div>
+
+  <div class="col-actions">
+    <button (click)="onDelete.emit(task.id)" class="delete-btn" title="Usuń zadanie">×</button>
+  </div>
+</div>
